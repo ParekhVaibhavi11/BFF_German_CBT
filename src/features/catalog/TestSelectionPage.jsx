@@ -14,17 +14,19 @@ export function TestSelectionPage({ tests, initialTestId, onStart, loadingTestId
           ? true
           : category === 'A1 Full Tests'
             ? (test.name.toLowerCase().startsWith('a1 full test') || test.id.toLowerCase().startsWith('a1 full test'))
-            : category === 'Fastrack'
-              ? test.name.toLowerCase().startsWith('fastrack')
-              : category === 'Regular'
-                ? test.name.toLowerCase().startsWith('regular')
-                : category === 'A2 Regular'
-                  ? (test.name.toLowerCase().startsWith('a2 regular') || test.id.toLowerCase().startsWith('a2 regular'))
-                  : category === 'Worksheets'
-                    ? (test.name.toLowerCase().startsWith('worksheet') || test.name.toLowerCase().startsWith('kapitel') || test.id.toLowerCase().startsWith('kapitel'))
-                    : category === 'Unit Tests'
-                      ? (test.name.toLowerCase().includes('unit') || test.id.toLowerCase().includes('unit'))
-                      : true;
+            : category === 'A2 Full Tests'
+              ? (test.name.toLowerCase().startsWith('a2 full test') || test.id.toLowerCase().startsWith('a2 full test') || test.name.toLowerCase().startsWith('a2 paper') || test.id.toLowerCase().startsWith('a2 paper') || test.name.toLowerCase().startsWith('goethe') || test.id.toLowerCase().startsWith('goethe'))
+              : category === 'Fastrack'
+                ? test.name.toLowerCase().startsWith('fastrack')
+                : category === 'Regular'
+                  ? test.name.toLowerCase().startsWith('regular')
+                  : category === 'A2 Regular'
+                    ? (test.name.toLowerCase().startsWith('a2 regular') || test.id.toLowerCase().startsWith('a2 regular'))
+                    : category === 'Worksheets'
+                      ? (test.name.toLowerCase().startsWith('worksheet') || test.name.toLowerCase().startsWith('kapitel') || test.id.toLowerCase().startsWith('kapitel'))
+                      : category === 'Unit Tests'
+                        ? (test.name.toLowerCase().includes('unit') || test.id.toLowerCase().includes('unit'))
+                        : true;
 
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch = !q || test.name.toLowerCase().includes(q) || test.id.toLowerCase().includes(q);
@@ -80,7 +82,7 @@ export function TestSelectionPage({ tests, initialTestId, onStart, loadingTestId
 
           <div className="test-portal-controls">
             <div className="portal-categories">
-              {['All', 'A1 Full Tests', 'Regular', 'Fastrack', 'Worksheets', 'Unit Tests', 'A2 Regular'].map((cat) => (
+              {['All', 'A1 Full Tests', 'A2 Full Tests', 'Regular', 'Fastrack', 'Worksheets', 'Unit Tests', 'A2 Regular'].map((cat) => (
                 <button
                   type="button"
                   key={cat}
@@ -117,9 +119,10 @@ export function TestSelectionPage({ tests, initialTestId, onStart, loadingTestId
                 const isFastrack = test.name.toLowerCase().startsWith('fastrack');
                 const isWorksheet = test.name.toLowerCase().startsWith('worksheet') || test.id.toLowerCase().startsWith('kapitel');
                 const isUnit = test.name.toLowerCase().includes('unit');
+                const isA2Full = test.name.toLowerCase().startsWith('a2 full test') || test.name.toLowerCase().startsWith('a2 paper') || test.name.toLowerCase().startsWith('goethe');
                 const isA2 = test.name.toLowerCase().startsWith('a2 regular');
-                const typeLabel = isWorksheet ? 'Worksheet' : isUnit ? 'Unit Test' : isFastrack ? 'Fastrack Practice' : isA2 ? 'A2 Regular Model' : 'Start Deutsch 1';
-                const tagClass = isWorksheet ? 'tag-kapitel' : isUnit ? 'tag-unit' : isFastrack ? 'tag-fastrack' : isA2 ? 'tag-a2' : 'tag-regular';
+                const typeLabel = isA2Full ? 'A2 Full Test' : isWorksheet ? 'Worksheet' : isUnit ? 'Unit Test' : isFastrack ? 'Fastrack Practice' : isA2 ? 'A2 Regular Model' : 'Start Deutsch 1';
+                const tagClass = isA2Full ? 'tag-a2' : isWorksheet ? 'tag-kapitel' : isUnit ? 'tag-unit' : isFastrack ? 'tag-fastrack' : isA2 ? 'tag-a2' : 'tag-regular';
 
                 return (
                   <div

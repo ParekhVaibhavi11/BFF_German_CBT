@@ -132,7 +132,7 @@ export function ObjectiveExam({ test, testBundle, profile, onBack, onComplete })
 
       <div className="paper-intro">{String(test.intro || '').replace(/von Kapitel \d+/gi, 'des Tests').replace(/Kapitel \d+/gi, 'diesem Test')}</div>
 
-      <main className={`exam-content ${singleColumn ? 'single-column-layout' : ''} ${test.type === 'listening' ? 'listening-layout' : ''}`}>
+      <main className={`exam-content ${singleColumn ? 'single-column-layout' : ''} ${test.type === 'listening' ? 'listening-layout' : ''} ${perTaskAudio ? 'per-task-audio' : ''}`}>
         {singleColumn ? (
           <section className="question-panel">
             <div className="section-intro">

@@ -552,6 +552,11 @@
   .exam-content.listening-layout .question-panel {
     height: calc(100vh - 385px);
   }
+
+  .exam-content.listening-layout.per-task-audio .passage-panel,
+  .exam-content.listening-layout.per-task-audio .question-panel {
+    height: calc(100vh - 305px);
+  }
 }
 
 /* Word Search Component Styles */
